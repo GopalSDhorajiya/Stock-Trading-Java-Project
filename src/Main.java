@@ -1,6 +1,13 @@
 package src;
+
+import src.Entity.User;
+import src.Repository.UserRepository;
+
+import java.util.List;
+
 class Main{
     public  static void main(String[] args){
-        System.out.println("Hello");
+        TradingApplication tradingApplication = new TradingApplication();
+        tradingApplication.startApplication();
     }
 }
