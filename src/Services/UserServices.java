@@ -1,0 +1,26 @@
+package src.Services;
+
+import src.Entity.User;
+import src.Repository.UserRepository;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
+
+public class UserServices {
+    UserRepository userRepository = new UserRepository();
+    public Optional<User> login_user(String username,String password)
+    {
+        List<User> users= userRepository.getalluser();
+        for(User user : users)
+        {
+            if(user.getName().equals(username)&&user.getPassword().equals(password))
+            {
+                System.out.println("Login successful");
+                return  Optional.of(user);
+            }
+        }
+        System.out.println("Invalid username or password");
+        return Optional.empty();
+    }
+}
