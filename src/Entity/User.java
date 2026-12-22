@@ -40,5 +40,16 @@ public class User {
         return id + " " + name + " " + password + " " + balance;
     }
 
+    public void deductBalance(BigDecimal ammount)
+    {
+        if(0>balance.compareTo(ammount))
+        {
+            throw  new RuntimeException("Insufficient balance");
+        }
+        this.balance = this.balance.subtract(ammount);
+    }
+    public void addBalance(BigDecimal ammount){
+        this.balance = this.balance.add(ammount);
+    }
 
 }

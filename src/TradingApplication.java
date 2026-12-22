@@ -1,11 +1,16 @@
 package src;
 
+import src.Entity.StockTransaction;
 import src.Entity.User;
 import src.Enums.Company;
 import src.Services.StockServices;
+import src.Services.TransactionServices;
+import src.Services.TransactionServicesImpl;
 import src.Services.UserServices;
 
 import java.sql.SQLOutput;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Scanner;
 
@@ -13,6 +18,7 @@ public class TradingApplication {
     private Scanner sc = new Scanner(System.in);
     private UserServices userServices = new UserServices();
     private StockServices stockServices = new StockServices();
+    private TransactionServices transactionServices = new TransactionServicesImpl();
     User currentUser = null;
 
     public TradingApplication() {
@@ -56,7 +62,7 @@ public class TradingApplication {
     private void liveStockpage() {
         System.out.println("Hello " + currentUser.getName() + "!");
         System.out.println("Current Balance :" + currentUser.getBalance());
-        while (true) {
+
             System.out.println("1. TCS BUY");
             System.out.println("2. TCS SELL");
             System.out.println("3. RELIANCE BUY");
@@ -77,8 +83,6 @@ public class TradingApplication {
                 } else {
                     break;
                 }
-
-
             }
             if (option > 0 && option < 7) {
                 quantity = sc.nextInt();
@@ -86,24 +90,28 @@ public class TradingApplication {
             }
             switch (option) {
                 case 1:
-                    stockServices.BuyStock(Company.TCS, quantity);
+                    stockServices.BuyStock(currentUser,Company.TCS, quantity);
                     break;
                 case 2:
-                    stockServices.SellStock(Company.TCS, quantity);
+                    stockServices.SellStock(currentUser,Company.TCS, quantity);
                     break;
                 case 3:
-                    stockServices.BuyStock(Company.RELIANCE, quantity);
+                    stockServices.BuyStock(currentUser,Company.RELIANCE, quantity);
                     break;
                 case 4:
-                    stockServices.SellStock(Company.RELIANCE, quantity);
+                    stockServices.SellStock(currentUser,Company.RELIANCE, quantity);
                     break;
                 case 5:
-                    stockServices.BuyStock(Company.INFOSYS, quantity);
+                    stockServices.BuyStock(currentUser,Company.INFOSYS, quantity);
                     break;
                 case 6:
-                    stockServices.SellStock(Company.INFOSYS, quantity);
+                    stockServices.SellStock(currentUser,Company.INFOSYS, quantity);
                     break;
                 case 7: // Show Transaction History
+                    List<StockTransaction> transactions = transactionServices.getTransactionbyuserid(currentUser.getId());
+                    transactions.stream().forEach(System.out::println);
+                    Map<Company,Integer> holdingStock = stockServices.holdingStockbyuserID(currentUser.getId());
+                    System.out.println(holdingStock);
                     break;
                 case 8: // Logout
                     currentUser = null;
@@ -115,5 +123,4 @@ public class TradingApplication {
         }
 
 
-    }
 }
