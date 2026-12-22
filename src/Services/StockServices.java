@@ -28,6 +28,8 @@ public class StockServices {
         {
             System.out.println(ex.getMessage());
         }
-        return Integer.parseInt(lastLine.reverse().toString());
+        String stockEntry = lastLine.reverse().toString();
+        String StockPrice = stockEntry.split(",")[0];
+        return Integer.parseInt(StockPrice);
     }
 }
