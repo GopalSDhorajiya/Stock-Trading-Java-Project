@@ -1,11 +1,11 @@
 package src.Entity;
 
 public class StockTransaction {
-    int price;
-    int stock_id;
-    int user_id;
-    int stock_quantity;
-    boolean isBuy;
+    private int price;
+    private int stock_id;
+    private int user_id;
+    private int stock_quantity;
+    private boolean isBuy;
 
     public StockTransaction(final int user_id, final int stock_id, final int price, final int stock_quantity, final boolean isBuy) {
         this.stock_id = stock_id;

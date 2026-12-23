@@ -4,10 +4,10 @@ package src.Entity;
 import java.math.BigDecimal;
 
 public class User {
-    int id;
-    String name;
-    String password;
-    BigDecimal balance;
+    private int id;
+    private String name;
+    private String password;
+    private BigDecimal balance;
 
     public User() {
     }

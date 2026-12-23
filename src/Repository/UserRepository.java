@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class UserRepository {
-    private String filepath = "D:\\Company\\pirimid\\02Core-java\\Stock-Trading-Java-Project\\data\\users.txt";
+    private String filepath = ".\\data\\users.txt";
 
     public List<User> getalluser() {
         List<User> users = new ArrayList<>();
