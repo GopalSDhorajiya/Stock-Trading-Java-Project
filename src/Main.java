@@ -22,9 +22,9 @@ class Main {
         ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(3);
 
         List<Stock> stocks = stockServices.getallStock();
-        for (Stock stock : stocks) {
-            scheduler.scheduleAtFixedRate(()->stockServices.genarateSockValue(stock), 0, 1, TimeUnit.SECONDS);
-        }
+//        for (Stock stock : stocks) {
+//            scheduler.scheduleAtFixedRate(()->stockServices.genarateSockValue(stock), 0, 1, TimeUnit.SECONDS);
+//        }
 
         TradingApplication tradingApplication = new TradingApplication();
         tradingApplication.startApplication();

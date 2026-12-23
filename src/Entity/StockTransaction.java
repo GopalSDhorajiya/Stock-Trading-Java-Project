@@ -15,9 +15,6 @@ public class StockTransaction {
         this.price = price;
     }
 
-
-
-
     public int getPrice() {
         return this.price;
     }
