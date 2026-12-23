@@ -15,19 +15,18 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-class Main{
-    public  static void main(String[] args) throws InterruptedException {
+class Main {
+    public static void main(String[] args) throws InterruptedException {
         StockServices stockServices = new StockServices();
         ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(3);
 
 
-        scheduler.scheduleAtFixedRate(()->stockServices.genarateSockValue(Company.TCS),0,1, TimeUnit.SECONDS);
-        scheduler.scheduleAtFixedRate(()-> stockServices.genarateSockValue(Company.RELIANCE),0,1, TimeUnit.SECONDS);
-        scheduler.scheduleAtFixedRate(()-> stockServices.genarateSockValue(Company.INFOSYS),0,1, TimeUnit.SECONDS);
+        scheduler.scheduleAtFixedRate(() -> stockServices.genarateSockValue(Company.TCS), 0, 1, TimeUnit.SECONDS);
+        scheduler.scheduleAtFixedRate(() -> stockServices.genarateSockValue(Company.RELIANCE), 0, 1, TimeUnit.SECONDS);
+        scheduler.scheduleAtFixedRate(() -> stockServices.genarateSockValue(Company.INFOSYS), 0, 1, TimeUnit.SECONDS);
 
         TradingApplication tradingApplication = new TradingApplication();
         tradingApplication.startApplication();
-
 
 
     }

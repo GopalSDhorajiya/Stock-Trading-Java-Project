@@ -12,7 +12,7 @@ public class User {
     public User() {
     }
 
-    public User(int id, String name, String password,BigDecimal balance) {
+    public User(int id, String name, String password, BigDecimal balance) {
         this.id = id;
         this.name = name;
         this.password = password;
@@ -35,20 +35,18 @@ public class User {
         return balance;
     }
 
-    public String toString()
-    {
+    public String toString() {
         return id + " " + name + " " + password + " " + balance;
     }
 
-    public void deductBalance(BigDecimal ammount)
-    {
-        if(0>balance.compareTo(ammount))
-        {
-            throw  new RuntimeException("Insufficient balance");
+    public void deductBalance(BigDecimal ammount) {
+        if (0 > balance.compareTo(ammount)) {
+            throw new RuntimeException("Insufficient balance");
         }
         this.balance = this.balance.subtract(ammount);
     }
-    public void addBalance(BigDecimal ammount){
+
+    public void addBalance(BigDecimal ammount) {
         this.balance = this.balance.add(ammount);
     }
 

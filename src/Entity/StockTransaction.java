@@ -6,7 +6,8 @@ public class StockTransaction {
     int user_id;
     int stock_quantity;
     boolean isBuy;
-    public StockTransaction( final int user_id, final int company_id, final int price, final int stock_quantity,final boolean isBuy ) {
+
+    public StockTransaction(final int user_id, final int company_id, final int price, final int stock_quantity, final boolean isBuy) {
         this.company_id = company_id;
         this.user_id = user_id;
         this.stock_quantity = stock_quantity;

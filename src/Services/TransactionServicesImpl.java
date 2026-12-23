@@ -8,7 +8,7 @@ import src.Repository.UserRepository;
 
 import java.util.List;
 
-public class TransactionServicesImpl implements  TransactionServices {
+public class TransactionServicesImpl implements TransactionServices {
 
     UserRepository userRepository = new UserRepository();
     TransactionRepository transactionRepository = new TransactionRepository();
