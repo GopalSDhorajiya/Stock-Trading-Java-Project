@@ -1,5 +1,6 @@
 package src;
 
+import src.Entity.Stock;
 import src.Entity.User;
 import src.Enums.Company;
 import src.Repository.UserRepository;
@@ -20,10 +21,10 @@ class Main {
         StockServices stockServices = new StockServices();
         ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(3);
 
-
-        scheduler.scheduleAtFixedRate(() -> stockServices.genarateSockValue(Company.TCS), 0, 1, TimeUnit.SECONDS);
-        scheduler.scheduleAtFixedRate(() -> stockServices.genarateSockValue(Company.RELIANCE), 0, 1, TimeUnit.SECONDS);
-        scheduler.scheduleAtFixedRate(() -> stockServices.genarateSockValue(Company.INFOSYS), 0, 1, TimeUnit.SECONDS);
+        List<Stock> stocks = stockServices.getallStock();
+        for (Stock stock : stocks) {
+            scheduler.scheduleAtFixedRate(()->stockServices.genarateSockValue(stock), 0, 1, TimeUnit.SECONDS);
+        }
 
         TradingApplication tradingApplication = new TradingApplication();
         tradingApplication.startApplication();
