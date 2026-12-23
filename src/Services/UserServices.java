@@ -9,15 +9,13 @@ import java.util.Optional;
 
 public class UserServices {
     UserRepository userRepository = new UserRepository();
-    public Optional<User> login_user(String username,String password)
-    {
-        List<User> users= userRepository.getalluser();
-        for(User user : users)
-        {
-            if(user.getName().equals(username)&&user.getPassword().equals(password))
-            {
+
+    public Optional<User> login_user(String username, String password) {
+        List<User> users = userRepository.getalluser();
+        for (User user : users) {
+            if (user.getName().equals(username) && user.getPassword().equals(password)) {
                 System.out.println("Login successful");
-                return  Optional.of(user);
+                return Optional.of(user);
             }
         }
         System.out.println("Invalid username or password");
