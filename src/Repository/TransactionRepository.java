@@ -1,7 +1,6 @@
 package src.Repository;
 
 import src.Entity.StockTransaction;
-import src.Services.StockServices;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -9,7 +8,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collector;
 
 public class TransactionRepository {
     private String path = "./data/transaction_history.txt";

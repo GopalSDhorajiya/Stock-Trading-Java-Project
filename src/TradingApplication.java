@@ -3,14 +3,9 @@ package src;
 import src.Entity.Stock;
 import src.Entity.StockTransaction;
 import src.Entity.User;
-import src.Enums.Company;
-import src.Services.StockServices;
-import src.Services.TransactionServices;
-import src.Services.TransactionServicesImpl;
-import src.Services.UserServices;
+import src.Services.*;
 
 import java.math.BigDecimal;
-import java.sql.SQLOutput;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -18,8 +13,8 @@ import java.util.Scanner;
 
 public class TradingApplication {
     private Scanner sc = new Scanner(System.in);
-    private UserServices userServices = new UserServices();
-    private StockServices stockServices = new StockServices();
+    private UserServices userServices = new UserServicesImpl();
+    private StockServices stockServices = new StockServicesImpl();
     private TransactionServices transactionServices = new TransactionServicesImpl();
     User currentUser = null;
 
