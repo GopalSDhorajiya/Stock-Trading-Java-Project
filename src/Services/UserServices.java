@@ -21,4 +21,12 @@ public class UserServices {
         System.out.println("Invalid username or password");
         return Optional.empty();
     }
+    public void addFundes(User user,BigDecimal amount) {
+        if(amount.compareTo(BigDecimal.ZERO)<=0)
+        {
+            throw new RuntimeException("Amount can't be negative");
+        }
+        user.addBalance(amount);
+        userRepository.updateUser(user);
+    }
 }

@@ -1,5 +1,6 @@
 package src.Services;
 
+import src.Entity.Stock;
 import src.Entity.StockTransaction;
 import src.Entity.User;
 import src.Enums.Company;
@@ -20,8 +21,8 @@ public class TransactionServicesImpl implements TransactionServices {
     }
 
     @Override
-    public void addTransaction(User user, Company company, int price, int quantity, boolean isBuy) {
-        transactionRepository.addTransaction(user.getId(), company.getId(), price, quantity, isBuy);
+    public void addTransaction(User user, Stock stock, int price, int quantity, boolean isBuy) {
+        transactionRepository.addTransaction(user.getId(), stock.getId(), price, quantity, isBuy);
 
     }
 }

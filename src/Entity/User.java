@@ -35,8 +35,15 @@ public class User {
         return balance;
     }
 
+
+    @Override
     public String toString() {
-        return id + " " + name + " " + password + " " + balance;
+        return "User{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", password='" + password + '\'' +
+                ", balance=" + balance +
+                '}';
     }
 
     public void deductBalance(BigDecimal ammount) {

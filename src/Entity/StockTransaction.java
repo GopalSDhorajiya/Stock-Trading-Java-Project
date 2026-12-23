@@ -2,25 +2,17 @@ package src.Entity;
 
 public class StockTransaction {
     int price;
-    int company_id;
+    int stock_id;
     int user_id;
     int stock_quantity;
     boolean isBuy;
 
-    public StockTransaction(final int user_id, final int company_id, final int price, final int stock_quantity, final boolean isBuy) {
-        this.company_id = company_id;
+    public StockTransaction(final int user_id, final int stock_id, final int price, final int stock_quantity, final boolean isBuy) {
+        this.stock_id = stock_id;
         this.user_id = user_id;
         this.stock_quantity = stock_quantity;
         this.isBuy = isBuy;
         this.price = price;
-    }
-
-    public int getCompany_id() {
-        return this.company_id;
-    }
-
-    public void setCompany_id(final int company_id) {
-        this.company_id = company_id;
     }
 
     public int getPrice() {
@@ -51,15 +43,23 @@ public class StockTransaction {
         return this.isBuy;
     }
 
+    public int getStock_id() {
+        return this.stock_id;
+    }
+
     public void setBuy(final boolean buy) {
         this.isBuy = buy;
+    }
+
+    public void setStock_id(final int stock_id) {
+        this.stock_id = stock_id;
     }
 
     @Override
     public String toString() {
         return "StockTransaction{" +
                 "price=" + price +
-                ", company_id=" + company_id +
+                ", stock_id=" + stock_id +
                 ", user_id=" + user_id +
                 ", stock_quantity=" + stock_quantity +
                 ", isBuy=" + isBuy +

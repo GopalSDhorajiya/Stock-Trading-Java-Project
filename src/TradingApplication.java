@@ -1,5 +1,6 @@
 package src;
 
+import src.Entity.Stock;
 import src.Entity.StockTransaction;
 import src.Entity.User;
 import src.Enums.Company;
@@ -8,6 +9,7 @@ import src.Services.TransactionServices;
 import src.Services.TransactionServicesImpl;
 import src.Services.UserServices;
 
+import java.math.BigDecimal;
 import java.sql.SQLOutput;
 import java.util.List;
 import java.util.Map;
@@ -53,25 +55,87 @@ public class TradingApplication {
 
         if (optional.isPresent()) {
             currentUser = optional.get();
-            liveStockpage();
+            dashboard();
         } else {
             loginPage();
             System.out.println("Sorry");
         }
     }
-
+    private void dashboard()
+    {
+        int option = 0;
+        while (true) {
+            System.out.println("Hello "+currentUser.getName()+"!!");
+            System.out.println("1. Portfolio ");
+            System.out.println("2. Live Market");
+            System.out.println("3. View Transaction");
+            System.out.println("4. Logout");
+            option = sc.nextInt();
+            sc.nextLine();
+            if (option >= 1 && option <= 4) {
+                break;
+            }
+        }
+        switch (option) {
+            case 1:
+                portfolio();
+                break;
+            case 2:
+                liveStockpage();
+                break;
+            case 3:
+                viewTransaction();
+                break;
+            case 4:
+                currentUser = null;
+                loginPage();
+                break;
+        }
+    }
+    private void portfolio()
+    {
+        int option = 0;
+        while (true) {
+            System.out.println("Hello "+currentUser.getName()+" Your Portfolio  :- ");
+            System.out.println(currentUser.toString());
+            System.out.println("1. Add Funds");
+            System.out.println("2. Back");
+            option = sc.nextInt();
+            sc.nextLine();
+            if (option >= 1 && option <= 2) {
+                break;
+            }
+        }
+        switch (option) {
+            case 1:
+                System.out.print("Enter ammount to add :");
+                int ammount = sc.nextInt();
+                sc.nextLine();
+                userServices.addFundes(currentUser,new BigDecimal(ammount));
+                portfolio();
+                break;
+            case 2:
+                dashboard();
+                break;
+        }
+    }
     private void liveStockpage() {
         System.out.println("Hello " + currentUser.getName() + "!");
         System.out.println("Current Balance :" + currentUser.getBalance());
+        List<Stock> stocks = stockServices.getallStock();
+        stocks.stream().forEach(stock -> {
+            System.out.print(stock.getCompany_name());
+            System.out.println(" :" + stockServices.getLatestPrice(stock));
+        });
+        for(int i = 0 ; i < stocks.size() ; i++) {
+            System.out.print(i*2+1+" ");
+            System.out.println(stocks.get(i).getCompany_name()+" BUY");
 
-        System.out.println("1. TCS BUY");
-        System.out.println("2. TCS SELL");
-        System.out.println("3. RELIANCE BUY");
-        System.out.println("4. RELIANCE SELL");
-        System.out.println("5. INFOSYS BUY");
-        System.out.println("6. INFOSYS SELL");
-        System.out.println("7. VIEW TRANSACTION");
-        System.out.println("8. LOGOUT");
+            System.out.print(i*2+2+" ");
+            System.out.println(stocks.get(i).getCompany_name()+" SELL");
+        }
+        System.out.println((stocks.size()*2 + 1) + ". REFRESH STOCK");
+        System.out.println((stocks.size()*2 + 2) +". BACK");
 
         int option;
 
@@ -79,51 +143,50 @@ public class TradingApplication {
         while (true) {
             option = sc.nextInt();
             sc.nextLine();
-            if (option < 0 || option > 8) {
+            if (option < 0 || option > (stocks.size()*2 + 2)) {
                 System.out.println("Invalid option");
             } else {
                 break;
             }
         }
-        if (option > 0 && option < 7) {
+        if (option <= (stocks.size()*2)) {
             System.out.println("Quantity :");
             quantity = sc.nextInt();
             sc.nextLine();
         }
-        switch (option) {
-            case 1:
-                stockServices.BuyStock(currentUser, Company.TCS, quantity);
-                break;
-            case 2:
-                stockServices.SellStock(currentUser, Company.TCS, quantity);
-                break;
-            case 3:
-                stockServices.BuyStock(currentUser, Company.RELIANCE, quantity);
-                break;
-            case 4:
-                stockServices.SellStock(currentUser, Company.RELIANCE, quantity);
-                break;
-            case 5:
-                stockServices.BuyStock(currentUser, Company.INFOSYS, quantity);
-                break;
-            case 6:
-                stockServices.SellStock(currentUser, Company.INFOSYS, quantity);
-                break;
-            case 7: // Show Transaction History
-                List<StockTransaction> transactions = transactionServices.getTransactionbyuserid(currentUser.getId());
-                transactions.stream().forEach(System.out::println);
-                Map<Company, Integer> holdingStock = stockServices.holdingStockbyuserID(currentUser.getId());
-                System.out.println(holdingStock);
-                break;
-            case 8: // Logout
-                currentUser = null;
-                break;
+        if(stocks.size()*2 >= option)
+        {
+            int isBuy =  option%2;
+            if(isBuy == 0)
+            {
+                stockServices.SellStock(currentUser,stocks.get(option/2-1),quantity);
+            }
+            else {
+                stockServices.BuyStock(currentUser,stocks.get(option/2),quantity);
+            }
         }
-        if (option == 8) {
-            loginPage();
-        } else {
-            liveStockpage();
+        else if(option == stocks.size()*2+2)
+        {
+            dashboard();
+            return;
         }
+        liveStockpage();
     }
 
+    private void viewTransaction()
+    {
+        List<StockTransaction> transactions = transactionServices.getTransactionbyuserid(currentUser.getId());
+        transactions.stream().forEach(System.out::println);
+        Map<Stock, Integer> holdingStock = stockServices.holdingStockbyuserID(currentUser.getId());
+
+        holdingStock.forEach((key,value)->{
+            System.out.print(key.getCompany_name()+" - ");
+            System.out.println(value);
+        });
+
+        System.out.println("Press for back...");
+        sc.nextLine();
+        dashboard();
+    }
 }
+
