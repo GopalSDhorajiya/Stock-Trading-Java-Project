@@ -3,7 +3,7 @@ package src.Services;
 import src.Entity.Stock;
 
 import java.util.List;
-
+// this service is for managing stock from comapny side
 public interface StockManagementService {
     void addStock(Stock stock);
     boolean generateStockPrice(Stock stock);
