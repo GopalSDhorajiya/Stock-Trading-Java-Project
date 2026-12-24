@@ -13,10 +13,18 @@ import java.util.Scanner;
 
 public class TradingApplication {
     private Scanner sc = new Scanner(System.in);
-    private UserServices userServices = new UserServicesImpl();
-    private StockServices stockServices = new StockServicesImpl();
-    private TransactionServices transactionServices = new TransactionServicesImpl();
-    User currentUser = null;
+    private UserServices userServices;
+    private TransactionServices transactionServices;
+    private StockManagementService stockManagementService;
+    private StockOprationServices stockOprationServices;
+    private User currentUser = null;
+
+    public TradingApplication(final UserServices userServices, final TransactionServices transactionServices, final StockManagementService stockManagementService, final StockOprationServices stockOprationServices) {
+        this.userServices = userServices;
+        this.transactionServices = transactionServices;
+        this.stockManagementService = stockManagementService;
+        this.stockOprationServices = stockOprationServices;
+    }
 
     public TradingApplication() {
     }
@@ -56,8 +64,8 @@ public class TradingApplication {
             System.out.println("Sorry");
         }
     }
-    private void dashboard()
-    {
+
+    private void dashboard() {
         int option = 0;
         while (true) {
             clearScreen();
@@ -88,8 +96,8 @@ public class TradingApplication {
                 break;
         }
     }
-    private void portfolio()
-    {
+
+    private void portfolio() {
         int option = 0;
         while (true) {
             clearScreen();
@@ -108,7 +116,7 @@ public class TradingApplication {
                 System.out.print("Enter ammount to add :");
                 int ammount = sc.nextInt();
                 sc.nextLine();
-                userServices.addFundes(currentUser,new BigDecimal(ammount));
+                userServices.addAmmount(currentUser,new BigDecimal(ammount));
                 portfolio();
                 break;
             case 2:
@@ -116,14 +124,15 @@ public class TradingApplication {
                 break;
         }
     }
+
     private void liveStockpage() {
         clearScreen();
         System.out.println("Hello " + currentUser.getName() + "!");
         System.out.println("Current Balance :" + currentUser.getBalance());
-        List<Stock> stocks = stockServices.getallStock();
+        List<Stock> stocks = stockManagementService.getAllStocks();
         stocks.stream().forEach(stock -> {
             System.out.print(stock.getCompany_name());
-            System.out.println(" :" + stockServices.getLatestPrice(stock));
+            System.out.println(" :" + stockManagementService.getLatestPrice(stock));
         });
         for(int i = 0 ; i < stocks.size() ; i++) {
             System.out.print(i*2+1+" ");
@@ -157,10 +166,10 @@ public class TradingApplication {
             int isBuy =  option%2;
             if(isBuy == 0)
             {
-                stockServices.SellStock(currentUser,stocks.get(option/2-1),quantity);
+                stockOprationServices.sellStock(currentUser,stocks.get(option/2-1),quantity);
             }
             else {
-                stockServices.BuyStock(currentUser,stocks.get(option/2),quantity);
+                stockOprationServices.buyStock(currentUser,stocks.get(option/2),quantity);
             }
         }
         else if(option == stocks.size()*2+2)
@@ -176,7 +185,7 @@ public class TradingApplication {
         clearScreen();
         List<StockTransaction> transactions = transactionServices.getTransactionbyuserid(currentUser.getId());
         transactions.stream().forEach(System.out::println);
-        Map<Stock, Integer> holdingStock = stockServices.holdingStockbyuserID(currentUser.getId());
+        Map<Stock, Integer> holdingStock = stockOprationServices.holdingStockbyuserID(currentUser.getId());
 
         holdingStock.forEach((key,value)->{
             System.out.print(key.getCompany_name()+" - ");

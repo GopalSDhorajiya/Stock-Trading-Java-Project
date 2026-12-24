@@ -1,19 +1,20 @@
-package src.Services;
+package src.Services.Impl;
 
 import src.Entity.Stock;
 import src.Entity.StockTransaction;
 import src.Entity.User;
-import src.Enums.Company;
 import src.Repository.TransactionRepository;
-import src.Repository.UserRepository;
+import src.Services.TransactionServices;
 
 import java.util.List;
 
 public class TransactionServicesImpl implements TransactionServices {
 
-    UserRepository userRepository = new UserRepository();
-    TransactionRepository transactionRepository = new TransactionRepository();
+    TransactionRepository transactionRepository;
 
+    public TransactionServicesImpl(final TransactionRepository transactionRepository) {
+        this.transactionRepository = transactionRepository;
+    }
 
     @Override
     public List<StockTransaction> getTransactionbyuserid(int user_id) {
