@@ -6,7 +6,9 @@ import src.StockEngine.Generator.StockPriceGenerator;
 import src.Repository.StockRepository;
 import src.Services.StockManagementService;
 
+import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 public class StockManagementServiceImpl implements StockManagementService {
 
@@ -36,12 +38,12 @@ public class StockManagementServiceImpl implements StockManagementService {
     }
 
     @Override
-    public int getLatestPrice(Stock stock) {
+    public BigDecimal getLatestPrice(Stock stock) {
         return stockRepository.fetchLatestPrice(stock);
     }
 
     @Override
-    public Stock getById(int stock_id) {
-        return stockRepository.getById(stock_id);
+    public Stock getById(UUID stockId) {
+        return stockRepository.getById(stockId);
     }
 }

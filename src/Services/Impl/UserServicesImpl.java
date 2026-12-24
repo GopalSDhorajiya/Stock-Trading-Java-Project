@@ -33,12 +33,12 @@ public class UserServicesImpl implements UserServices {
         {
             throw new RuntimeException("Amount can't be negative");
         }
-        user.addBalance(amount);
+        user.setBalance(user.getBalance().add(amount));
         userRepository.updateUser(user);
     }
     @Override
     public void deductAmmount(User user, BigDecimal ammount) {
-        user.deductBalance(ammount);
+        user.setBalance(user.getBalance().subtract(ammount));
         userRepository.updateUser(user);
     }
 }

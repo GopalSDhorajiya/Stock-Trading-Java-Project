@@ -1,34 +1,36 @@
 package src.Entity;
 
+import java.util.UUID;
+
 public class Portfolio {
-    private int userId;
-    private int stockId;
+    private UUID userId;
+    private UUID stockId;
     private int quantity;
 
-    public Portfolio(final int userId, final int stockId, final int quantity) {
+    public Portfolio(final UUID userId, final UUID stockId, int quantity) {
         this.userId = userId;
         this.stockId = stockId;
         this.quantity = quantity;
     }
 
-    public int getUserId() {
+    public UUID getUserId() {
         return this.userId;
+    }
+
+    public UUID getStockId() {
+        return this.stockId;
     }
 
     public int getQuantity() {
         return this.quantity;
     }
 
-    public int getStockId() {
-        return this.stockId;
-    }
-
     public void setQuantity(final int quantity) {
         this.quantity = quantity;
     }
-    public static Portfolio FromString(String line)
+    public static Portfolio fromString(String line)
     {
         String[] data = line.split(",");
-        return  new Portfolio(Integer.parseInt(data[0]),Integer.parseInt(data[1]),Integer.parseInt(data[2]));
+        return  new Portfolio(UUID.fromString(data[0]),UUID.fromString(data[1]),Integer.parseInt(data[2]));
     }
 }

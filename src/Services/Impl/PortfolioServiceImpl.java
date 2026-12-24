@@ -4,6 +4,7 @@ import src.Repository.PortfolioRepository;
 import src.Services.PortfolioService;
 
 import java.util.Map;
+import java.util.UUID;
 
 public class PortfolioServiceImpl implements PortfolioService {
 
@@ -12,12 +13,12 @@ public class PortfolioServiceImpl implements PortfolioService {
         this.portfolioRepository = portfolioRepository;
     }
     @Override
-    public Map<Integer, Integer> getPortfolioByUserId(int user_id) {
-        return this.portfolioRepository.getPortfolioByUserId(user_id);
+    public Map<UUID, Integer> getPortfolioByUserId(UUID userId) {
+        return this.portfolioRepository.getPortfolioByUserId(userId);
     }
 
     @Override
-    public void updatePortfolio(int userId, int stockId, int quantity) {
+    public void updatePortfolio(UUID userId, UUID stockId, int quantity) {
         portfolioRepository.updatePortfolio(userId, stockId, quantity);
     }
 }

@@ -12,21 +12,18 @@ import java.util.Optional;
 import java.util.Scanner;
 
 public class TradingApplication {
-    private Scanner sc = new Scanner(System.in);
-    private UserServices userServices;
-    private TransactionServices transactionServices;
-    private StockManagementService stockManagementService;
-    private StockOprationServices stockOprationServices;
-    private User currentUser = null;
+    final private Scanner sc = new Scanner(System.in);
+    private final UserServices userServices;
+    private final TransactionServices transactionServices;
+    private final StockManagementService stockManagementService;
+    private final StockOperationServices stockOperationServices;
+    private  User currentUser = null;
 
-    public TradingApplication(final UserServices userServices, final TransactionServices transactionServices, final StockManagementService stockManagementService, final StockOprationServices stockOprationServices) {
+    public TradingApplication(UserServices userServices, TransactionServices transactionServices, StockManagementService stockManagementService, StockOperationServices stockOperationServices) {
         this.userServices = userServices;
         this.transactionServices = transactionServices;
         this.stockManagementService = stockManagementService;
-        this.stockOprationServices = stockOprationServices;
-    }
-
-    public TradingApplication() {
+        this.stockOperationServices = stockOperationServices;
     }
 
     public void startApplication() {
@@ -131,15 +128,15 @@ public class TradingApplication {
         System.out.println("Current Balance :" + currentUser.getBalance());
         List<Stock> stocks = stockManagementService.getAllStocks();
         stocks.stream().forEach(stock -> {
-            System.out.print(stock.getCompany_name());
+            System.out.print(stock.companyName());
             System.out.println(" :" + stockManagementService.getLatestPrice(stock));
         });
         for(int i = 0 ; i < stocks.size() ; i++) {
             System.out.print(i*2+1+" ");
-            System.out.println(stocks.get(i).getCompany_name()+" BUY");
+            System.out.println(stocks.get(i).companyName()+" BUY");
 
             System.out.print(i*2+2+" ");
-            System.out.println(stocks.get(i).getCompany_name()+" SELL");
+            System.out.println(stocks.get(i).companyName()+" SELL");
         }
         System.out.println((stocks.size()*2 + 1) + ". REFRESH STOCK");
         System.out.println((stocks.size()*2 + 2) +". BACK");
@@ -166,10 +163,10 @@ public class TradingApplication {
             int isBuy =  option%2;
             if(isBuy == 0)
             {
-                stockOprationServices.sellStock(currentUser,stocks.get(option/2-1),quantity);
+                stockOperationServices.sellStock(currentUser,stocks.get(option/2-1),quantity);
             }
             else {
-                stockOprationServices.buyStock(currentUser,stocks.get(option/2),quantity);
+                stockOperationServices.buyStock(currentUser,stocks.get(option/2),quantity);
             }
         }
         else if(option == stocks.size()*2+2)
@@ -185,10 +182,10 @@ public class TradingApplication {
         clearScreen();
         List<StockTransaction> transactions = transactionServices.getTransactionbyuserid(currentUser.getId());
         transactions.stream().forEach(System.out::println);
-        Map<Stock, Integer> holdingStock = stockOprationServices.holdingStockbyuserID(currentUser.getId());
+        Map<Stock, Integer> holdingStock = stockOperationServices.holdingStockbyuserID(currentUser.getId());
 
         holdingStock.forEach((key,value)->{
-            System.out.print(key.getCompany_name()+" - ");
+            System.out.print(key.companyName()+" - ");
             System.out.println(value);
         });
 
