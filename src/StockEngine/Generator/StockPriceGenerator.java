@@ -1,4 +1,4 @@
-package src.Generator;
+package src.StockEngine.Generator;
 
 import java.util.Random;
 

@@ -54,7 +54,7 @@ public class TradingApplication {
         System.out.print("\nEnter password : ");
         String password = sc.nextLine();
 
-        Optional<User> optional = userServices.login_user(name, password);
+        Optional<User> optional = userServices.loginUser(name, password);
 
         if (optional.isPresent()) {
             currentUser = optional.get();

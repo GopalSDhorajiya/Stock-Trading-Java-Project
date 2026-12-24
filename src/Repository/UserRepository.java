@@ -13,7 +13,7 @@ import java.util.Optional;
 public class UserRepository {
     private String filepath = ".\\data\\users.txt";
 
-    public List<User> getalluser() {
+    public List<User> getAlluser() {
         List<User> users = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader("D:\\Company\\pirimid\\02Core-java\\Stock-Trading-Java-Project\\data\\users.txt"))) {
             String line;

@@ -7,6 +7,7 @@ import src.Repository.TransactionRepository;
 import src.Repository.UserRepository;
 import src.Services.*;
 import src.Services.Impl.*;
+import src.StockEngine.StockEngine;
 
 import java.util.List;
 import java.util.concurrent.Executors;
@@ -27,17 +28,12 @@ class Main {
         UserServices userServices = new UserServicesImpl(userRepository);
         StockOprationServices stockOprationServices = new StockOprationServicesImpl(userServices,transactionServices,stockManagementService,portfolioService);
 
-        ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(3);
 
-        List<Stock> stocks = stockManagementService.getAllStocks();
-        for (Stock stock : stocks) {
-            scheduler.scheduleAtFixedRate(()->stockManagementService.generateStockPrice(stock), 0, 1, TimeUnit.SECONDS);
-        }
-
+        StockEngine stockEngine = new StockEngine(stockManagementService);
         TradingApplication tradingApplication = new TradingApplication(userServices, transactionServices,stockManagementService,stockOprationServices);
 
-
-        tradingApplication.startApplication();
+        stockEngine.start(); // Start gerating new price
+        tradingApplication.startApplication(); // for user intraction
 
 
     }

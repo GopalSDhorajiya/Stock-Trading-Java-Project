@@ -16,8 +16,8 @@ public class UserServicesImpl implements UserServices {
     }
 
     @Override
-    public Optional<User> login_user(String username, String password) {
-        List<User> users = userRepository.getalluser();
+    public Optional<User> loginUser(String username, String password) {
+        List<User> users = userRepository.getAlluser();
         for (User user : users) {
             if (user.getName().equals(username) && user.getPassword().equals(password)) {
                 System.out.println("Login successful");
