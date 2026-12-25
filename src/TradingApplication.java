@@ -147,7 +147,7 @@ public class TradingApplication {
         while (true) {
             option = sc.nextInt();
             sc.nextLine();
-            if (option < 0 || option > (stocks.size()*2 + 2)) {
+            if (option <= 0 || option > (stocks.size()*2 + 2)) {
                 System.out.println("Invalid option");
             } else {
                 break;
