@@ -59,8 +59,8 @@ public class TradingApplication {
             currentUser = optional.get();
             dashboard();
         } else {
+            System.out.println("Invalid user name or password!");
             loginPage();
-            System.out.println("Sorry");
         }
     }
 

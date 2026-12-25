@@ -20,11 +20,9 @@ public class UserServicesImpl implements UserServices {
         List<User> users = userRepository.getAlluser();
         for (User user : users) {
             if (user.getName().equals(username) && user.getPassword().equals(password)) {
-                System.out.println("Login successful");
                 return Optional.of(user);
             }
         }
-        System.out.println("Invalid username or password");
         return Optional.empty();
     }
     @Override

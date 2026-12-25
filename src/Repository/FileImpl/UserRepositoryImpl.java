@@ -27,7 +27,7 @@ public class UserRepositoryImpl implements UserRepository {
                 users.add(new User(UUID.fromString(data[0]), data[1], data[2], BigDecimal.valueOf(Float.parseFloat(data[3]))));
             }
         } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+            throw new RuntimeException(e);
         }
 
         return users;
@@ -49,7 +49,7 @@ public class UserRepositoryImpl implements UserRepository {
                 }
             }
         } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 
@@ -65,7 +65,7 @@ public class UserRepositoryImpl implements UserRepository {
                 }
             }
         } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+            throw new RuntimeException(e);     
         }
         return Optional.empty();
     }

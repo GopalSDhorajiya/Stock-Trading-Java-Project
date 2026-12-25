@@ -12,8 +12,8 @@ import java.util.UUID;
 public class StockManagementServiceImpl implements StockManagementService {
 
     private final StockRepository stockRepository;
-    private final Generator generator;
-    public StockManagementServiceImpl(StockRepository stockRepository,Generator generator) {
+    private final Generator<Integer> generator;
+    public StockManagementServiceImpl(StockRepository stockRepository,Generator<Integer> generator) {
         this.stockRepository = stockRepository;
         this.generator = generator;
     }

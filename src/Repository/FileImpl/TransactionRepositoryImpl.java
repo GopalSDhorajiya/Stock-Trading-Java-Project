@@ -19,7 +19,6 @@ public class TransactionRepositoryImpl implements TransactionRepository {
     private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
 
     public void addTransaction(UUID userId, UUID stockId, BigDecimal price, int quantity, StockTransactionType type) {
-        List<StockTransaction> transactions = new ArrayList<>();
         lock.writeLock().lock();
         try (FileWriter file = new FileWriter(path, true)) {
             String transactionEntry = String.valueOf(userId) + "," +
@@ -29,7 +28,7 @@ public class TransactionRepositoryImpl implements TransactionRepository {
                     String.valueOf(type.name()) + "\n";
             file.write(transactionEntry);
         } catch (IOException e) {
-            System.out.println(e.getMessage());
+            throw new RuntimeException(e);
         } finally {
             lock.writeLock().unlock();
         }

@@ -37,8 +37,7 @@ public class StockRepositoryImpl implements StockRepository {
             String stockPrice = Integer.toString(value);
             writer.write(stockPrice + "," + time + "\n");
         } catch (IOException e) {
-            System.out.println("error" + e);
-            return false;
+            throw new RuntimeException(e);
         }
         finally {
             lock.writeLock().unlock();
