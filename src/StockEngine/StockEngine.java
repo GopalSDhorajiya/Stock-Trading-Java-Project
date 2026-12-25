@@ -9,8 +9,8 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class StockEngine {
-    private StockManagementService stockManagementService;
-    private ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(3);
+    private final StockManagementService stockManagementService;
+    private final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(3);
 
     public StockEngine(final StockManagementService stockManagementService) {
         this.stockManagementService = stockManagementService;

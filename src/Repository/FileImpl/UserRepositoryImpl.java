@@ -15,7 +15,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class UserRepositoryImpl implements UserRepository {
-    private String filepath = ".\\data\\users.txt";
+    private final String filepath = ".\\data\\users.txt";
 
     public List<User> getAlluser() {
         List<User> users = new ArrayList<>();

@@ -13,7 +13,7 @@ import java.util.UUID;
 
 public class TransactionServicesImpl implements TransactionServices {
 
-    TransactionRepository transactionRepository;
+    private final TransactionRepository transactionRepository;
 
     public TransactionServicesImpl(final TransactionRepository transactionRepository) {
         this.transactionRepository = transactionRepository;

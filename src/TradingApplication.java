@@ -183,7 +183,7 @@ public class TradingApplication {
                 }
                 else {
                     stockOperationServices.buyStock(currentUser,stocks.get(option/2),quantity);
-                    System.out.println("Stock :" + stocks.get(option/2-1).companyName()+"quantity :"+ quantity+" Buy Successfully");
+                    System.out.println("Stock :" + stocks.get(option/2).companyName()+"quantity :"+ quantity+" Buy Successfully");
                 }
             }
             else if(option == stocks.size()*2+2)

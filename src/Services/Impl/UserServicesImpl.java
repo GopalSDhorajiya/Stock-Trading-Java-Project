@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class UserServicesImpl implements UserServices {
-    UserRepository userRepository;
+    private final UserRepository userRepository;
 
     public UserServicesImpl(final UserRepository userRepository) {
         this.userRepository = userRepository;

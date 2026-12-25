@@ -13,10 +13,10 @@ import java.util.Map;
 import java.util.HashMap;
 
 public class StockOperationServicesImpl implements StockOperationServices {
-    private TransactionServices transactionServices;
-    private UserServices userServices;
-    private StockManagementService stockManagementService;
-    private PortfolioService portfolioService;
+    private final TransactionServices transactionServices;
+    private final UserServices userServices;
+    private final StockManagementService stockManagementService;
+    private final PortfolioService portfolioService;
 
     public StockOperationServicesImpl(final UserServices userServices, final TransactionServices transactionServices, final StockManagementService stockManagementService, final PortfolioService portfolioService) {
         this.userServices = userServices;
