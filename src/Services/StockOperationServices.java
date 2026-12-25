@@ -10,6 +10,6 @@ import java.util.UUID;
 public interface StockOperationServices {
     void buyStock(User user, Stock stock, int quantity);
     void sellStock(User user, Stock stock, int quantity);
-    Map<Stock, Integer> holdingStockbyuserID(UUID userId);
+    Map<Stock, Integer> getStockHoldingByUserID(UUID userId);
 
 }

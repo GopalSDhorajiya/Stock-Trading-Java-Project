@@ -185,12 +185,11 @@ public class TradingApplication {
         liveStockpage();
     }
 
-    private void viewTransaction()
-    {
+    private void viewTransaction() {
         clearScreen();
         List<StockTransaction> transactions = transactionServices.getTransactionbyuserid(currentUser.getId());
         transactions.stream().forEach(System.out::println);
-        Map<Stock, Integer> holdingStock = stockOperationServices.holdingStockbyuserID(currentUser.getId());
+        Map<Stock, Integer> holdingStock = stockOperationServices.getStockHoldingByUserID(currentUser.getId());
 
         holdingStock.forEach((key,value)->{
             System.out.print(key.companyName()+" - ");

@@ -25,7 +25,7 @@ public class StockOperationServicesImpl implements StockOperationServices {
         BigDecimal quantityInBigDecimal = new BigDecimal(quantity);
         BigDecimal currentPriceOfStock = stockManagementService.getLatestPrice(stock);
         BigDecimal balance = user.getBalance();
-        Map<Stock, Integer> holdingStack = holdingStockbyuserID(user.getId());
+        Map<Stock, Integer> holdingStack = getStockHoldingByUserID(user.getId());
         if (balance.compareTo(currentPriceOfStock.multiply(quantityInBigDecimal)) < 0) {
             System.out.println("Insufficient funds");
             return;
@@ -39,7 +39,7 @@ public class StockOperationServicesImpl implements StockOperationServices {
         BigDecimal quantityInBigDecimal = new BigDecimal(quantity);
         BigDecimal currentPriceOfStock = stockManagementService.getLatestPrice(stock);
         BigDecimal balance = user.getBalance();
-        Map<Stock, Integer> holdingStack = holdingStockbyuserID(user.getId());
+        Map<Stock, Integer> holdingStack = getStockHoldingByUserID(user.getId());
         if (holdingStack.getOrDefault(stock,0) < quantity) {
             System.out.println("Insufficient Stock");
             return;
@@ -49,7 +49,7 @@ public class StockOperationServicesImpl implements StockOperationServices {
         transactionServices.addTransaction(user, stock, currentPriceOfStock, quantity, StockTransactionType.SELL);
     }
 
-    public Map<Stock, Integer> holdingStockbyuserID(UUID userId) {
+    public Map<Stock, Integer> getStockHoldingByUserID(UUID userId) {
         Map<Stock, Integer> holdingStock = new HashMap<>();
         Map<UUID,Integer> portfolio = portfolioService.getPortfolioByUserId(userId);
         for (Map.Entry<UUID,Integer> entry: portfolio.entrySet())
