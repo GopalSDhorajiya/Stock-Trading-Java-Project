@@ -42,7 +42,6 @@ public class StockOperationServicesImpl implements StockOperationServices {
     public boolean sellStock(User user, Stock stock, int quantity) {
         BigDecimal quantityInBigDecimal = new BigDecimal(quantity);
         BigDecimal currentPriceOfStock = stockManagementService.getLatestPrice(stock);
-        BigDecimal balance = user.getBalance();
         Map<Stock, Integer> holdingStack = getStockHoldingByUserID(user.getId());
         if (holdingStack.getOrDefault(stock,0) < quantity) {
             throw new InSufficientStockException("Insufficient Stock");

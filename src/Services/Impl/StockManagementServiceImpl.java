@@ -2,7 +2,6 @@ package src.Services.Impl;
 
 import src.Entity.Stock;
 import src.StockEngine.Generator.Generator;
-import src.StockEngine.Generator.StockPriceGenerator;
 import src.Repository.StockRepository;
 import src.Services.StockManagementService;
 
