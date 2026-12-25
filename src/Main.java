@@ -11,6 +11,6 @@ class Main {
 
         appConfig.getTradingApplication().startApplication(); // for user intraction
 
-
+        appConfig.getStockEngine().close();
     }
 }

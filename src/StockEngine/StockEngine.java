@@ -10,6 +10,7 @@ import java.util.concurrent.TimeUnit;
 
 public class StockEngine {
     private StockManagementService stockManagementService;
+    private ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(3);
 
     public StockEngine(final StockManagementService stockManagementService) {
         this.stockManagementService = stockManagementService;
@@ -18,9 +19,14 @@ public class StockEngine {
     public void start()
     {
         List<Stock> stocks = stockManagementService.getAllStocks();
-        ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(3);
+
         for (Stock stock : stocks) {
             scheduler.scheduleAtFixedRate(()->stockManagementService.generateStockPrice(stock), 0, 1, TimeUnit.SECONDS);
         }
     }
+    public void close()
+    {
+        scheduler.shutdownNow();
+    }
+
 }

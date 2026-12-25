@@ -71,9 +71,10 @@ public class TradingApplication {
             System.out.println("2. Live Market");
             System.out.println("3. View Transaction");
             System.out.println("4. Logout");
+            System.out.println("5. Exit");
             option = sc.nextInt();
             sc.nextLine();
-            if (option >= 1 && option <= 4) {
+            if (option >= 1 && option <= 5) {
                 break;
             }
         }
@@ -90,6 +91,9 @@ public class TradingApplication {
             case 4:
                 currentUser = null;
                 loginPage();
+                break;
+            case 5:
+                currentUser = null;
                 break;
         }
     }
@@ -129,7 +133,9 @@ public class TradingApplication {
         List<Stock> stocks = stockManagementService.getAllStocks();
         stocks.stream().forEach(stock -> {
             System.out.print(stock.companyName());
-            System.out.println(" :" + stockManagementService.getLatestPrice(stock));
+            System.out.print(" "+ stock.category());
+            System.out.print(" " + stock.symbol());
+            System.out.println(" price:" + stockManagementService.getLatestPrice(stock));
         });
         for(int i = 0 ; i < stocks.size() ; i++) {
             System.out.print(i*2+1+" ");
@@ -164,9 +170,11 @@ public class TradingApplication {
             if(isBuy == 0)
             {
                 stockOperationServices.sellStock(currentUser,stocks.get(option/2-1),quantity);
+                System.out.println("Stock :" + stocks.get(option/2-1).companyName()+"quantity :"+ quantity+" Sold Successfully");
             }
             else {
                 stockOperationServices.buyStock(currentUser,stocks.get(option/2),quantity);
+                System.out.println("Stock :" + stocks.get(option/2-1).companyName()+"quantity :"+ quantity+" Buy Successfully");
             }
         }
         else if(option == stocks.size()*2+2)
