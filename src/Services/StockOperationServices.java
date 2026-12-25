@@ -8,8 +8,8 @@ import java.util.UUID;
 
 // this service is for user side opration
 public interface StockOperationServices {
-    void buyStock(User user, Stock stock, int quantity);
-    void sellStock(User user, Stock stock, int quantity);
+    boolean buyStock(User user, Stock stock, int quantity);
+    boolean sellStock(User user, Stock stock, int quantity);
     Map<Stock, Integer> getStockHoldingByUserID(UUID userId);
 
 }

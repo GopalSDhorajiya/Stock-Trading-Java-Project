@@ -3,6 +3,8 @@ package src.Services.Impl;
 import src.Entity.Stock;
 import src.Entity.StockTransactionType;
 import src.Entity.User;
+import src.Exception.GlobleException;
+import src.Exception.InSufficientStockException;
 import src.Services.*;
 
 import java.math.BigDecimal;
@@ -21,32 +23,32 @@ public class StockOperationServicesImpl implements StockOperationServices {
         this.portfolioService = portfolioService;
     }
 
-    public void buyStock(User user, Stock stock, int quantity) {
+    public boolean buyStock(User user, Stock stock, int quantity) {
         BigDecimal quantityInBigDecimal = new BigDecimal(quantity);
         BigDecimal currentPriceOfStock = stockManagementService.getLatestPrice(stock);
         BigDecimal balance = user.getBalance();
         Map<Stock, Integer> holdingStack = getStockHoldingByUserID(user.getId());
         if (balance.compareTo(currentPriceOfStock.multiply(quantityInBigDecimal)) < 0) {
-            System.out.println("Insufficient funds");
-            return;
+            throw new InSufficientStockException("Fund is insufficient");
         }
         portfolioService.updatePortfolio(user.getId(), stock.id(), quantity+holdingStack.getOrDefault(stock,0));
         userServices.deductAmmount(user,currentPriceOfStock.multiply(quantityInBigDecimal));
         transactionServices.addTransaction(user, stock, currentPriceOfStock, quantity, StockTransactionType.BUY);
+        return true;
     }
 
-    public void sellStock(User user, Stock stock, int quantity) {
+    public boolean sellStock(User user, Stock stock, int quantity) {
         BigDecimal quantityInBigDecimal = new BigDecimal(quantity);
         BigDecimal currentPriceOfStock = stockManagementService.getLatestPrice(stock);
         BigDecimal balance = user.getBalance();
         Map<Stock, Integer> holdingStack = getStockHoldingByUserID(user.getId());
         if (holdingStack.getOrDefault(stock,0) < quantity) {
-            System.out.println("Insufficient Stock");
-            return;
+            throw new InSufficientStockException("Insufficient Stock");
         }
         portfolioService.updatePortfolio(user.getId(), stock.id(), holdingStack.get(stock)-quantity);
         userServices.addAmmount(user,currentPriceOfStock.multiply(quantityInBigDecimal));
         transactionServices.addTransaction(user, stock, currentPriceOfStock, quantity, StockTransactionType.SELL);
+        return true;
     }
 
     public Map<Stock, Integer> getStockHoldingByUserID(UUID userId) {

@@ -3,7 +3,9 @@ package src;
 import src.Entity.Stock;
 import src.Entity.StockTransaction;
 import src.Entity.User;
+import src.Exception.GlobleException;
 import src.Services.*;
+import src.Utils.ConsoleUtils;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -65,7 +67,7 @@ public class TradingApplication {
     private void dashboard() {
         int option = 0;
         while (true) {
-            clearScreen();
+            ConsoleUtils.clearScreen();
             System.out.println("Hello "+currentUser.getName()+"!!");
             System.out.println("1. Portfolio ");
             System.out.println("2. Live Market");
@@ -101,9 +103,16 @@ public class TradingApplication {
     private void portfolio() {
         int option = 0;
         while (true) {
-            clearScreen();
+            ConsoleUtils.clearScreen();
             System.out.println("Hello "+currentUser.getName()+" Your Portfolio  :- ");
             System.out.println(currentUser.toString());
+            Map<Stock, Integer> holdingStock = stockOperationServices.getStockHoldingByUserID(currentUser.getId());
+
+            holdingStock.forEach((key,value)->{
+                System.out.print(key.companyName()+" - ");
+                System.out.println(value);
+            });
+
             System.out.println("1. Add Funds");
             System.out.println("2. Back");
             option = sc.nextInt();
@@ -127,7 +136,6 @@ public class TradingApplication {
     }
 
     private void liveStockpage() {
-        clearScreen();
         System.out.println("Hello " + currentUser.getName() + "!");
         System.out.println("Current Balance :" + currentUser.getBalance());
         List<Stock> stocks = stockManagementService.getAllStocks();
@@ -164,46 +172,44 @@ public class TradingApplication {
             quantity = sc.nextInt();
             sc.nextLine();
         }
-        if(stocks.size()*2 >= option)
-        {
-            int isBuy =  option%2;
-            if(isBuy == 0)
+        try{
+            if(stocks.size()*2 >= option)
             {
-                stockOperationServices.sellStock(currentUser,stocks.get(option/2-1),quantity);
-                System.out.println("Stock :" + stocks.get(option/2-1).companyName()+"quantity :"+ quantity+" Sold Successfully");
+                int isBuy =  option%2;
+                if(isBuy == 0)
+                {
+                    stockOperationServices.sellStock(currentUser,stocks.get(option/2-1),quantity);
+                    System.out.println("Stock :" + stocks.get(option/2-1).companyName()+"quantity :"+ quantity+" Sold Successfully");
+                }
+                else {
+                    stockOperationServices.buyStock(currentUser,stocks.get(option/2),quantity);
+                    System.out.println("Stock :" + stocks.get(option/2-1).companyName()+"quantity :"+ quantity+" Buy Successfully");
+                }
             }
-            else {
-                stockOperationServices.buyStock(currentUser,stocks.get(option/2),quantity);
-                System.out.println("Stock :" + stocks.get(option/2-1).companyName()+"quantity :"+ quantity+" Buy Successfully");
+            else if(option == stocks.size()*2+2)
+            {
+                dashboard();
+                return;
             }
         }
-        else if(option == stocks.size()*2+2)
+        catch (Exception exception)
         {
-            dashboard();
-            return;
+            GlobleException.handleException(exception);
         }
         liveStockpage();
+
     }
 
     private void viewTransaction() {
-        clearScreen();
+        ConsoleUtils.clearScreen();
         List<StockTransaction> transactions = transactionServices.getTransactionbyuserid(currentUser.getId());
         transactions.stream().forEach(System.out::println);
-        Map<Stock, Integer> holdingStock = stockOperationServices.getStockHoldingByUserID(currentUser.getId());
-
-        holdingStock.forEach((key,value)->{
-            System.out.print(key.companyName()+" - ");
-            System.out.println(value);
-        });
 
         System.out.println("Press for back...");
         sc.nextLine();
         dashboard();
     }
 
-    private  void clearScreen() {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
-    }
+
 }
 

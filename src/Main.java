@@ -7,10 +7,10 @@ class Main {
 
         AppConfig appConfig = new AppConfig();
 
-        appConfig.getStockEngine().start(); // Start gerating new price
+    //    appConfig.getStockEngine().start(); // Start gerating new price
 
         appConfig.getTradingApplication().startApplication(); // for user intraction
 
-        appConfig.getStockEngine().close();
+//        appConfig.getStockEngine().close();
     }
 }
