@@ -12,10 +12,11 @@ import java.util.UUID;
 
 public class StockManagementServiceImpl implements StockManagementService {
 
-    private StockRepository stockRepository;
-
-    public StockManagementServiceImpl(final StockRepository stockRepository) {
+    private final StockRepository stockRepository;
+    private final Generator generator;
+    public StockManagementServiceImpl(StockRepository stockRepository,Generator generator) {
         this.stockRepository = stockRepository;
+        this.generator = generator;
     }
 
     @Override
@@ -25,9 +26,7 @@ public class StockManagementServiceImpl implements StockManagementService {
 
     @Override
     public boolean generateStockPrice(Stock stock) {
-
-        Generator<Integer> generator = new StockPriceGenerator();
-        Integer price = generator.generate();
+        Integer price = (Integer) generator.generate();
 
         return stockRepository.addStockValue(stock, price);
     }

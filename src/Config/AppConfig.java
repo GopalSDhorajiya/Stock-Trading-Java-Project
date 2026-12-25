@@ -10,10 +10,13 @@ import src.Repository.TransactionRepository;
 import src.Repository.UserRepository;
 import src.Services.*;
 import src.Services.Impl.*;
+import src.StockEngine.Generator.Generator;
+import src.StockEngine.Generator.StockPriceGenerator;
 import src.StockEngine.StockEngine;
 import src.TradingApplication;
 
 public final class AppConfig {
+    private final Generator generator;
     private final StockRepository stockRepository;
     private final UserRepository userRepository;
     private final TransactionRepository transactionRepository;
@@ -27,18 +30,19 @@ public final class AppConfig {
     private final TradingApplication tradingApplication;
 
 
-    public  AppConfig() {
-          stockRepository = new StockRepositoryImpl();
-          userRepository = new UserRepositoryImpl();
-          transactionRepository = new TransactionRepositoryImpl();
-          portfolioRepository = new PortfolioRepositoryImpl();
-          stockManagementService = new StockManagementServiceImpl(stockRepository);
-          transactionServices = new TransactionServicesImpl(transactionRepository);
-          portfolioService = new PortfolioServiceImpl(portfolioRepository);
-          userServices = new UserServicesImpl(userRepository);
-          stockOperationServices = new StockOperationServicesImpl(userServices,transactionServices,stockManagementService,portfolioService);
-          tradingApplication = new TradingApplication(userServices, transactionServices,stockManagementService, stockOperationServices);
-          stockEngine = new StockEngine(stockManagementService);
+    public AppConfig() {
+        generator = new StockPriceGenerator();
+        stockRepository = new StockRepositoryImpl();
+        userRepository = new UserRepositoryImpl();
+        transactionRepository = new TransactionRepositoryImpl();
+        portfolioRepository = new PortfolioRepositoryImpl();
+        stockManagementService = new StockManagementServiceImpl(stockRepository, generator);
+        transactionServices = new TransactionServicesImpl(transactionRepository);
+        portfolioService = new PortfolioServiceImpl(portfolioRepository);
+        userServices = new UserServicesImpl(userRepository);
+        stockOperationServices = new StockOperationServicesImpl(userServices, transactionServices, stockManagementService, portfolioService);
+        tradingApplication = new TradingApplication(userServices, transactionServices, stockManagementService, stockOperationServices);
+        stockEngine = new StockEngine(stockManagementService);
     }
 
     public TradingApplication getTradingApplication() {
