@@ -41,7 +41,7 @@ public class UserRepositoryImpl implements UserRepository {
             List<String> lines = Files.readAllLines(path);
             for (int i = 0 ; i<lines.size() ; i++) {
                 String[] data = lines.get(i).split(",");
-                if(UUID.fromString(data[0]) == user.getId())
+                if(UUID.fromString(data[0]).equals(user.getId()))
                 {
                     lines.set(i, newStockEntry);
                     Files.write(path, lines);
@@ -59,7 +59,7 @@ public class UserRepositoryImpl implements UserRepository {
             List<String> lines = Files.readAllLines(path);
             for (int i = 0 ; i<lines.size() ; i++) {
                 String[] userEntry = lines.get(i).split(",");
-                if(UUID.fromString(userEntry[0]) == id)
+                if(UUID.fromString(userEntry[0]).equals(id))
                 {
                     return Optional.of(new User(UUID.fromString(userEntry[0]), userEntry[1], userEntry[2], new BigDecimal(Integer.parseInt(userEntry[3]))));
                 }

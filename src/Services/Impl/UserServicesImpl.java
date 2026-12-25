@@ -28,16 +28,20 @@ public class UserServicesImpl implements UserServices {
         return Optional.empty();
     }
     @Override
-    public void addAmmount(User user,BigDecimal amount) {
-        if(amount.compareTo(BigDecimal.ZERO)<=0)
+    public void addAmmount(User user,BigDecimal ammount) {
+        if(ammount.compareTo(BigDecimal.ZERO)<=0)
         {
             throw new RuntimeException("Amount can't be negative");
         }
-        user.setBalance(user.getBalance().add(amount));
+        user.setBalance(user.getBalance().add(ammount));
         userRepository.updateUser(user);
     }
     @Override
     public void deductAmmount(User user, BigDecimal ammount) {
+        if(ammount.compareTo(BigDecimal.ZERO)<=0)
+        {
+            throw new RuntimeException("Amount can't be negative");
+        }
         user.setBalance(user.getBalance().subtract(ammount));
         userRepository.updateUser(user);
     }

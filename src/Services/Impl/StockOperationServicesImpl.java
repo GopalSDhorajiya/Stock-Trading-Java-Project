@@ -3,12 +3,14 @@ package src.Services.Impl;
 import src.Entity.Stock;
 import src.Entity.StockTransactionType;
 import src.Entity.User;
-import src.Exception.GlobleException;
 import src.Exception.InSufficientStockException;
+import src.Exception.InSufficientFundException;
 import src.Services.*;
 
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.UUID;
+import java.util.Map;
+import java.util.HashMap;
 
 public class StockOperationServicesImpl implements StockOperationServices {
     private TransactionServices transactionServices;
@@ -29,7 +31,7 @@ public class StockOperationServicesImpl implements StockOperationServices {
         BigDecimal balance = user.getBalance();
         Map<Stock, Integer> holdingStack = getStockHoldingByUserID(user.getId());
         if (balance.compareTo(currentPriceOfStock.multiply(quantityInBigDecimal)) < 0) {
-            throw new InSufficientStockException("Fund is insufficient");
+            throw new InSufficientFundException("Fund is insufficient");
         }
         portfolioService.updatePortfolio(user.getId(), stock.id(), quantity+holdingStack.getOrDefault(stock,0));
         userServices.deductAmmount(user,currentPriceOfStock.multiply(quantityInBigDecimal));

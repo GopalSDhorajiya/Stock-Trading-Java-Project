@@ -194,7 +194,7 @@ public class TradingApplication {
         }
         catch (Exception exception)
         {
-            GlobleException.handleException(exception);
+            GlobleException.handler(exception);
         }
         liveStockpage();
 
